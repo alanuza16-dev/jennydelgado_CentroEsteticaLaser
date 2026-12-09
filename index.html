@@ -52,7 +52,7 @@
             <a href="#tratamientos" data-close-menu><span>02</span><strong>Tratamientos</strong><small>Facial, laser y corporal</small></a>
             <a href="#objetivos" data-close-menu><span>03</span><strong>Objetivos</strong><small>Buscar por necesidad</small></a>
             <a href="#precios" data-close-menu><span>04</span><strong>Precios</strong><small>Información clara</small></a>
-            <a href="#resultados" data-close-menu><span>05</span><strong>Resultados</strong><small>Antes y después autorizados</small></a>
+            <a href="#resultados" data-close-menu><span>05</span><strong>Tu valoración</strong><small>Plan personalizado</small></a>
           </div>
           <div class="mobile-menu-secondary">
             <a href="https://dr-carazo-centro-laser.adminlanzah.workers.dev/" data-close-menu>Dr. Carazo</a>
@@ -100,14 +100,14 @@
           <p>Selecciona un objetivo para ver tratamientos relacionados. La recomendación final se define en valoración.</p>
         </div>
         <div class="beauty-objective-tabs reveal" role="tablist" aria-label="Objetivos estéticos">
-          <button class="is-active" type="button" data-beauty-goal="luminosidad">Luminosidad</button>
-          <button type="button" data-beauty-goal="textura">Textura</button>
-          <button type="button" data-beauty-goal="rejuvenecimiento">Rejuvenecimiento</button>
-          <button type="button" data-beauty-goal="firmeza">Firmeza corporal</button>
-          <button type="button" data-beauty-goal="vello">Vello</button>
-          <button type="button" data-beauty-goal="vascular">Lesiones vasculares</button>
+          <button class="is-active" type="button" role="tab" aria-selected="true" aria-controls="beauty-goal-card" tabindex="0" data-beauty-goal="luminosidad">Luminosidad</button>
+          <button type="button" role="tab" aria-selected="false" aria-controls="beauty-goal-card" tabindex="-1" data-beauty-goal="textura">Textura</button>
+          <button type="button" role="tab" aria-selected="false" aria-controls="beauty-goal-card" tabindex="-1" data-beauty-goal="rejuvenecimiento">Rejuvenecimiento</button>
+          <button type="button" role="tab" aria-selected="false" aria-controls="beauty-goal-card" tabindex="-1" data-beauty-goal="firmeza">Firmeza corporal</button>
+          <button type="button" role="tab" aria-selected="false" aria-controls="beauty-goal-card" tabindex="-1" data-beauty-goal="vello">Vello</button>
+          <button type="button" role="tab" aria-selected="false" aria-controls="beauty-goal-card" tabindex="-1" data-beauty-goal="vascular">Lesiones vasculares</button>
         </div>
-        <article class="beauty-goal-card reveal" id="beauty-goal-card" aria-live="polite">
+        <article class="beauty-goal-card reveal" id="beauty-goal-card" role="tabpanel" aria-label="Tratamiento relacionado" aria-live="polite">
           <span id="beauty-goal-label">Luminosidad</span>
           <h3 id="beauty-goal-title">Korean Glass Skin</h3>
           <p id="beauty-goal-copy">Protocolo orientado a luminosidad, textura uniforme y acabado radiante.</p>
@@ -194,9 +194,9 @@
 
       <section class="before-after-shell" id="resultados">
         <div class="reveal">
-          <p class="eyebrow">Resultados</p>
-          <h2>Módulo preparado para antes y después autorizados.</h2>
-          <p>Cuando existan fotografías con consentimiento, esta sección puede mostrar comparaciones por tratamiento. Mientras tanto no se publican placeholders falsos.</p>
+          <p class="eyebrow">Tu valoración</p>
+          <h2>Un plan pensado para tu piel.</h2>
+          <p>Conversemos sobre tu objetivo, tu piel y las opciones de tratamiento. La recomendación final se define en una valoración personalizada.</p>
         </div>
         <a class="button secondary" href="agenda.html">Agendar valoración</a>
       </section>

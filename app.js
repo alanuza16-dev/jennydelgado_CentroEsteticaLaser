@@ -213,12 +213,29 @@ function initReveal() {
 }
 
 function bindBeautyGoals() {
-  document.querySelectorAll("[data-beauty-goal]").forEach((button) => {
-    button.addEventListener("click", () => {
-      document.querySelectorAll("[data-beauty-goal]").forEach((item) => item.classList.toggle("is-active", item === button));
-      renderBeautyGoal(button.dataset.beautyGoal);
+  const buttons = [...document.querySelectorAll("[data-beauty-goal]")];
+  if (!buttons.length) return;
+  const activate = (button) => {
+    buttons.forEach((item) => {
+      const selected = item === button;
+      item.classList.toggle("is-active", selected);
+      item.setAttribute("aria-selected", String(selected));
+      item.tabIndex = selected ? 0 : -1;
+    });
+    renderBeautyGoal(button.dataset.beautyGoal);
+  };
+  buttons.forEach((button, index) => {
+    button.addEventListener("click", () => activate(button));
+    button.addEventListener("keydown", (event) => {
+      const next = event.key === "ArrowRight" ? index + 1 : event.key === "ArrowLeft" ? index - 1 : event.key === "Home" ? 0 : event.key === "End" ? buttons.length - 1 : null;
+      if (next === null) return;
+      event.preventDefault();
+      const target = buttons[(next + buttons.length) % buttons.length];
+      activate(target);
+      target.focus();
     });
   });
+  activate(buttons.find((button) => button.classList.contains("is-active")) || buttons[0]);
 }
 
 function renderBeautyGoal(key) {

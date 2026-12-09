@@ -1757,17 +1757,15 @@ h3 {
   }
 
   .beauty-authority {
-    display: flex;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1px;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
   }
 
   .beauty-authority article {
-    min-width: min(78vw, 280px);
+    min-width: 0;
     min-height: 142px;
-    scroll-snap-align: start;
-    padding: 24px;
+    padding: 20px var(--mobile-x);
   }
 
   .section,
